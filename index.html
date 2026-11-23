@@ -90,7 +90,7 @@ src="https://www.facebook.com/tr?id=1247096983982398&ev=PageView&noscript=1"/></
   @media (prefers-reduced-motion:no-preference){
     .anim{ opacity:0; transform:translateY(12px); animation:rise .5s ease forwards; }
     .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}
-    .d4{animation-delay:.30s}.d5{animation-delay:.38s}.d6{animation-delay:.46s}
+    .d4{animation-delay:.30s}.d5{animation-delay:.38s}.d6{animation-delay:.46s}.d7{animation-delay:.54s}
     @keyframes rise{to{opacity:1;transform:none}}
   }
 </style>
@@ -137,7 +137,16 @@ src="https://www.facebook.com/tr?id=1247096983982398&ev=PageView&noscript=1"/></
         <span class="arrow">&rsaquo;</span>
       </a>
 
-      <div class="note anim d6"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path fill="#EFB86F" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg> <b>Importante:</b> peça sempre na unidade mais próxima da sua localização — assim seu pedido sai mais rápido e no valor certo da sua região.</div>
+      <a class="unit anim d6" data-unit="Tres Lagoas" href="https://app.cardapioweb.com/tropi3lagoas#promocoes">
+        <span class="pin"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="#9F2220" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
+        <span class="txt">
+          <span class="nome">Unidade Três Lagoas</span>
+          <span class="area">Três Lagoas e região</span>
+        </span>
+        <span class="arrow">&rsaquo;</span>
+      </a>
+
+      <div class="note anim d7"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path fill="#EFB86F" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg> <b>Importante:</b> peça sempre na unidade mais próxima da sua localização — assim seu pedido sai mais rápido e no valor certo da sua região.</div>
     </section>
   </main>
 
@@ -145,8 +154,9 @@ src="https://www.facebook.com/tr?id=1247096983982398&ev=PageView&noscript=1"/></
   (function(){
     var qs=window.location.search;
     document.querySelectorAll('a[data-unit]').forEach(function(a){
-      if(qs){ var base=a.getAttribute('href');
-        a.setAttribute('href', base+(base.indexOf('?')===-1?qs:'&'+qs.substring(1))); }
+      if(qs){ var href=a.getAttribute('href'), h=href.indexOf('#'),
+            base=h===-1?href:href.substring(0,h), hash=h===-1?'':href.substring(h);
+        a.setAttribute('href', base+(base.indexOf('?')===-1?qs:'&'+qs.substring(1))+hash); }
       a.addEventListener('click',function(){
         if(window.fbq){ fbq('trackCustom','SelecionouUnidade',{unidade:a.getAttribute('data-unit')}); }
       });
